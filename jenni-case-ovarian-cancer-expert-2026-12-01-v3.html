@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenni 사례 — 수술 뒤의 갈림길과 7개월째의 “완전히 깨끗함”</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1117; --panel:#151A23; --panel2:#1B2230; --ink:#E6E9EF; --soft:#9AA4B5; --line:#283142;
+  --mech:#4FD1E0; --mech-bg:rgba(79,209,224,.10);
+  --evid:#F2B84B; --evid-bg:rgba(242,184,75,.10);
+  --tool:#A88BF5; --tool-bg:rgba(168,139,245,.10);
+  --lim:#F2718C; --lim-bg:rgba(242,113,140,.10);
+  --src:#8FD19E; --src-bg:rgba(143,209,158,.10);
+  --ai:#7FA8E8; --ai-bg:rgba(127,168,232,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-size:17px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Noto Serif KR',serif;line-height:1.4;margin:0}
+h2{font-size:1.5rem;margin:4px 0 18px}
+h3{font-size:1.1rem;margin:0 0 8px}
+p{margin:0 0 14px}
+a{color:var(--mech)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--mech);outline-offset:3px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.idx{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.12em;color:var(--soft)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+header{padding:54px 0 30px}
+header h1{font-size:2.05rem;font-weight:900;margin:10px 0 12px}
+header .sub{color:var(--soft)}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--soft);margin-top:18px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;border-radius:4px;padding:2px 8px;border:1px solid;white-space:nowrap}
+.t-mech{color:var(--mech);border-color:var(--mech);background:var(--mech-bg)}
+.t-evid{color:var(--evid);border-color:var(--evid);background:var(--evid-bg)}
+.t-tool{color:var(--tool);border-color:var(--tool);background:var(--tool-bg)}
+.t-lim{color:var(--lim);border-color:var(--lim);background:var(--lim-bg)}
+.t-src{color:var(--src);border-color:var(--src);background:var(--src-bg)}
+.t-ai{color:var(--ai);border-color:var(--ai);background:var(--ai-bg)}
+.thesis{border:1px solid var(--evid);background:var(--evid-bg);border-radius:10px;padding:22px;margin-top:26px}
+.thesis .lbl{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--evid);letter-spacing:.14em}
+.thesis p{font-family:'Noto Serif KR',serif;font-size:1.18rem;font-weight:600;line-height:1.6;margin:8px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.src{border-left:3px solid var(--src);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.95rem}
+.src .en{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--soft);display:block;margin-top:6px;line-height:1.6}
+.src .who{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--src);display:block;margin-bottom:4px}
+.ai{border:1px solid var(--ai);background:var(--ai-bg);border-radius:10px;padding:16px 18px;margin:14px 0}
+.ai .lbl{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ai);letter-spacing:.12em;display:block;margin-bottom:6px}
+.ai p:last-child{margin-bottom:0}
+.ai ol{margin:4px 0 12px;padding-left:1.3em}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.06em;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rail{position:relative;margin:18px 0;padding-left:30px}
+.rail::before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.ev{position:relative;margin:0 0 16px}
+.ev::before{content:"";position:absolute;left:-26px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--soft)}
+.ev.img::before{border-color:var(--evid);background:var(--evid)}
+.ev.tx::before{border-color:var(--mech)}
+.ev.cp::before{border-color:var(--src)}
+.ev.bad::before{border-color:var(--lim);background:var(--lim)}
+.ev.good::before{border-color:var(--src);background:var(--src)}
+.ev .d{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--soft)}
+.ev .t{font-weight:500}
+.ev .s{font-size:.85rem;color:var(--soft)}
+.phase{border-radius:8px;padding:8px 12px;margin:20px 0 12px -30px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:600}
+.ph1{background:var(--lim-bg);color:var(--lim);border:1px solid var(--lim)}
+.ph2{background:var(--src-bg);color:var(--src);border:1px solid var(--src)}
+.ph3{background:var(--mech-bg);color:var(--mech);border:1px solid var(--mech)}
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0}
+.win .h{padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:600}
+.win .b{padding:14px 16px;background:var(--panel)}
+.win .b p:last-child{margin:0}
+.grade{font-family:'IBM Plex Mono',monospace;font-weight:600;border-radius:4px;padding:1px 7px;font-size:.76rem;white-space:nowrap}
+.gB{background:rgba(79,209,224,.15);color:var(--mech)}
+.gC{background:rgba(242,184,75,.15);color:var(--evid)}
+.gD{background:rgba(242,113,140,.15);color:var(--lim)}
+.g0{background:#2a2f3a;color:var(--soft)}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:720px){.stat{grid-template-columns:repeat(4,1fr)}}
+.stat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:'IBM Plex Mono',monospace;font-size:1.4rem;color:var(--evid)}
+.stat span{font-size:.8rem;color:var(--soft)}
+.bars{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bar .bl{display:flex;justify-content:space-between;font-size:.85rem}
+.bar .bl span:last-child{font-family:'IBM Plex Mono',monospace;color:var(--soft)}
+.bar .bt{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden;margin-top:4px}
+.bar .bf{height:100%;border-radius:5px}
+.tm{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+@media(min-width:720px){.tm{grid-template-columns:1fr 1fr}}
+.tc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.88rem}
+.tc .tn{font-weight:700;margin-bottom:6px}.tc .tn span{font-weight:400;color:var(--soft);font-size:.82rem;margin-left:4px}
+.tc dl{margin:0;display:grid;grid-template-columns:5.6em 1fr;gap:4px 8px}.tc dt{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--soft);padding-top:3px}.tc dd{margin:0}
+.flag{border:1px solid var(--lim);background:var(--lim-bg);border-radius:10px;padding:16px 18px;margin:14px 0}
+.flag .lbl{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--lim);letter-spacing:.12em;display:block;margin-bottom:6px}
+.flag p:last-child,.flag ul:last-child{margin-bottom:0}
+.pwc{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.pwc .ph{background:var(--panel2);padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:600;color:var(--mech)}
+.pwc dl{margin:0;padding:10px 14px;display:grid;grid-template-columns:5em 1fr;gap:4px 10px;font-size:.88rem}
+.pwc dt{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--soft);padding-top:3px}.pwc dd{margin:0}
+.hold{color:var(--lim);font-weight:700}
+figure{margin:14px 0}
+figure img{width:100%;max-width:520px;margin:0 auto;height:auto;border-radius:8px;border:1px solid var(--line);display:block;background:#fff}
+figcaption{font-size:.8rem;color:var(--soft);margin-top:6px;line-height:1.6}
+.lim li{margin:8px 0}
+.close{text-align:center;padding:56px 0}
+.close p{font-family:'Noto Serif KR',serif;font-size:1.25rem;font-weight:600;line-height:1.7}
+.refs{font-size:.85rem;color:var(--soft)}
+.refs li{margin:9px 0;line-height:1.6}
+.refs .why{display:block;font-size:.8rem}
+.small{font-size:.85rem;color:var(--soft)}
+footer{padding:30px 0 60px;font-size:.8rem;color:var(--soft);border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.no-io .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}}
+@media(max-width:480px){body{font-size:16px}header h1{font-size:1.6rem}h2{font-size:1.3rem}}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--panel2:#F4F6F9;--ink:#1A1F29;--soft:#555E6E;--line:#D5DAE2;--mech:#0E7C8A;--evid:#9A6A08;--tool:#5B3FC4;--lim:#B3264A;--src:#2D7A42;--ai:#2F5BA8}
+  .reveal{opacity:1!important;transform:none!important}
+}
+.gA{background:rgba(143,209,158,.15);color:var(--src)}
+.tm .win .b p{font-size:.9rem}
+.refs .why{color:var(--soft)}
+.est{border:1px solid var(--tool);background:var(--tool-bg);border-radius:10px;padding:16px 18px;margin:14px 0}
+.est .lbl{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--tool);letter-spacing:.12em;display:block;margin-bottom:6px}
+.est ol{margin:4px 0 10px;padding-left:1.3em}.est li{margin:4px 0}
+.t-est{color:var(--tool);border-color:var(--tool);background:var(--tool-bg)}
+.ph4{background:var(--tool-bg);color:var(--tool);border:1px solid var(--tool)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <div class="idx">해외 사례 분석집 · EXPERT REGISTER · CASE / JENNI</div>
+  <h1>수술 뒤의 갈림길, 그리고 7개월째의 “완전히 깨끗함”</h1>
+  <p class="sub">고등급 장액성 나팔관암(HGSC) FIGO 1C3기(병기 결정 불완전). 종양 절제술 후 완전 병기 결정 수술과 백금 기반 보조항암을 거절하고, 펜벤다졸 중심 프로토콜과 생활요법을 이어 간 기록. 원문을 날짜대로 펼치고, 해석에 필요한 배경 근거를 옆에 놓는다.</p>
+  <div class="meta">정리 꿈많은사람2 · 2026-12-01<br>원문 Facebook 비공개 그룹 「Fenbendazole - Cancer Support Group」 · Jenni 작성 글 6개 · 댓글/답글 81개 수집(페이스북 표시 82, 6번 글 1개 미수집) · 2026-03-02 → 2026-11-27 (시드니 시간)<br>이름 표기 Given name만 · 동명이인 없음 · 익명 계정 ①②③ · 게시글 스크린샷 미수록 · 결과지 사진은 개인정보(실명·생년월일·주소·전화) 때문에 미수록, 수치만 전사</div>
+  <div class="legend">
+    <span class="tag t-src">원문 SOURCE</span><span class="tag t-mech">기전·병리 MECH</span><span class="tag t-evid">근거 EVID</span><span class="tag t-lim">한계·안전 LIMIT</span><span class="tag t-ai">AI 클로드 주석</span><span class="tag t-est">정리자 추정 · 꿈많은사람2</span>
+  </div>
+  <div class="thesis">
+    <div class="lbl">THESIS</div>
+    <p>Jenni의 사례에서 표준치료는 “종양 절제”까지였고, 그 뒤의 병기 결정 수술과 보조항암은 거절되었다. 11월의 “완전히 깨끗함”은 수술 7개월 뒤 초음파와 혈액검사로 나온 결과다. 이 문서는 그 선택의 옳고 그름을 판정하지 않는다. 원문을 날짜대로 정리하고, 같은 자리에 선 독자가 스스로 판단하는 데 필요한 배경 근거를 옆에 놓는다.</p>
+  </div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 이 문서의 원칙</span><p>Jenni의 글과 댓글은 원문 그대로 옮기고 평가하지 않습니다. AI 클로드 주석은 <b>원문 바깥의 배경 정보</b>(FIGO 병기의 뜻, 초기 난소암 보조항암에 관한 무작위 시험 결과, 검사 방법별로 알 수 있는 것과 없는 것, 언급된 물질의 안전성 보고)와, 원문끼리 대조해서 생기는 사실 확인에만 씁니다. 판단은 독자의 몫입니다.</p></div>
+</header>
+
+<section class="reveal">
+  <div class="idx">§01 · CASE DOSSIER</div>
+  <h2>환자 프로파일 (원문 기준)</h2>
+  <div class="tw"><table>
+    <tr><th>항목</th><th>원문 내용</th><th>출처</th></tr>
+    <tr><td>거주</td><td>호주 (결과지가 호주 정부 My Health Record 화면)</td><td><span class="tag t-src">5번 사진</span></td></tr>
+    <tr><td>진단</td><td>2025-06, 고등급 난소암종(high grade ovarian carcinoma)</td><td><span class="tag t-src">6번 글</span></td></tr>
+    <tr><td>판독지 진단명</td><td>“Incompletely staged 1C3 high grade serous fallopian tube cancer” (불완전 병기 1C3기 고등급 장액성 나팔관암)</td><td><span class="tag t-src">5번 사진 · CT</span></td></tr>
+    <tr><td>수술</td><td>2026-04 복강경. 우측 난소 + 양측 난관 절제, 장에 약간 유착된 종양 박리, 그물막 결절 3개 + 림프절 1개 절제 → “모두 양성”(본인 진술)</td><td><span class="tag t-src">5번 글</span></td></tr>
+    <tr><td>복강 세척 세포진</td><td>“비정형(atypical)” → 이후 “악성”으로 변경 통보. 본인은 추가 검사 없이 바뀌었다며 이의 제기</td><td><span class="tag t-src">5번 글</span></td></tr>
+    <tr><td>권고된 치료</td><td>완전 병기 결정 수술(그물막 절제, 자궁 전절제) + 백금 기반 항암. 본인 표현 “항암 25회”</td><td><span class="tag t-src">5·6번 글</span></td></tr>
+    <tr><td>본인 결정</td><td>병기 결정 수술·항암 거절. 첫 면담에서 결정했다고 씀</td><td><span class="tag t-src">5·6번 글</span></td></tr>
+    <tr><td>보완</td><td>프로토콜 약 12개월(구성 미기재, 펜벤 포함) → 유지 용량. <span class="tag t-est">§06-C 정리자 추정</span> MCP(PectaSol), DIM, 비타민 C, 타트체리, L-티로신, 멜라토닌, 요오드 “등”. HBOT·적외선 사우나·냉수욕 주 2회(약 3개월), 리바운딩, 식단 전면 변경, 정서 작업, 기도</td><td><span class="tag t-src">1·4·5·6번 글</span> 용량 미기재</td></tr>
+    <tr><td>계획한 해독</td><td>MMS 목욕 하루 2회 + 질 세척 하루 2회 + MMS 방울, 1개월. 과거 간·담낭 청소 경험</td><td><span class="tag t-src">5번 글 · 1번 댓글</span> 실행 여부 미상</td></tr>
+    <tr><td>상담</td><td>그룹 조언자 Zahrah(본인 소개: 한의학·약초학·영양·해독·뉴로피드백)와 유료 상담 2회. 갑상선 조언을 받음</td><td><span class="tag t-src">5·6번 글</span></td></tr>
+    <tr><td>동반 질환</td><td>갑상선기능저하: TSH 105 → 5.4(2026-08) → “완전히 정상”(2026-11). TPO 1000 → 22</td><td><span class="tag t-src">5·6번 글 · 사진</span> 병명·약물 미기재</td></tr>
+    <tr><td>수술 후 증상</td><td>골반 신경통·쑤심, 3주간 간헐적 야간 발한, 2026-10 인도에서 부분 장폐색(구토 후 해소)</td><td><span class="tag t-src">5·6번 글</span></td></tr>
+    <tr><td>평가</td><td>2026-06-24 CT → “NED처럼 보인다”(본인 해석). 2026-11-27 인도: 혈액검사(CA 표지자 포함) + 경질·경복부 초음파 → “완전히 깨끗함”(검사자의 말을 옮김)</td><td><span class="tag t-src">5·6번 글</span> 11월 결과지 미공개</td></tr>
+    <tr><td>병리 세부 · BRCA/HRD · CA-125 수치</td><td>—</td><td><span class="tag t-lim">미상</span></td></tr>
+  </table></div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§02 · TIMELINE RAIL</div>
+  <h2>치료 · 검사 · 게시 날짜를 겹친 타임라인</h2>
+  <div class="layers"><span class="tag t-src">● 게시글</span><span class="tag t-mech">○ 치료·결정</span><span class="tag t-evid">● 검사</span><span class="tag t-lim">● 증상·위험 신호</span></div>
+  <div class="rail">
+    <div class="phase ph3">PHASE 1 · 진단 ~ 수술 전 (보완요법 단독 기간)</div>
+    <div class="phase ph4">정리자 추정 ① JOE TIPPENS 프로토콜 (2025-06 ~ 2026-02)</div>
+    <div class="ev tx"><div class="d">2025-06</div><div class="t">고등급 난소암 진단 → 프로토콜·식단·리바운딩 시작</div><div class="s">6번 글. 진단 근거(생검/영상)는 원문에 없음</div></div>
+    <div class="ev img"><div class="d">2025-07-18</div><div class="t">복부 CT (S1 9mm 병변 첫 기록)</div><div class="s">6월 CT 판독지가 비교 대상으로 언급</div></div>
+    <div class="phase ph4">정리자 추정 ② 그룹 FULL PROTOCOL + 맞춤 조정 (2026-03 ~ 06경)</div>
+    <div class="ev cp"><div class="d">2026-02-28</div><div class="t">그룹 가입</div></div>
+    <div class="ev cp"><div class="d">2026-03-02</div><div class="t">글 1 · 간·신장 휴식을 위해 프로토콜 며칠 중단해도 되나</div><div class="s">댓글 50 · TUDCA/MCP 복용 시간, 간 수치, 간 청소</div></div>
+    <div class="ev cp"><div class="d">2026-03-04 · 03-06 · 03-20</div><div class="t">글 2 멜라토닌과 TPO · 글 3 단식 중 중단 여부 · 글 4 벌크 보충제</div></div>
+    <div class="phase ph1">PHASE 2 · 갈림길</div>
+    <div class="ev tx"><div class="d">2026-04</div><div class="t">복강경 종양 절제술 (우측 난소·양측 난관, 그물막 결절 3, 림프절 1)</div><div class="s">적응증: 종양이 장을 압박(본인). 세척 세포진 비정형 → 악성</div></div>
+    <div class="ev bad"><div class="d">2026-04 이후</div><div class="t">완전 병기 결정 수술 + 백금 기반 보조항암 거절</div></div>
+    <div class="phase ph2">PHASE 3 · 수술 후 관찰</div>
+    <div class="ev img"><div class="d">2026-06-24</div><div class="t">CT 흉부·복부·골반: 그물막 결절 소실, LN(−), 골반 장 유착 → MRI 권고, S1 병변 안정, 좌측 부신 비대</div><div class="s">판독의는 수술 사실을 모름(요청서에 “수술 전 계획용”)</div></div>
+    <div class="phase ph4">정리자 추정 ③ 유지 용량 (2026-06경 ~)</div>
+    <div class="ev img"><div class="d">2026-08-18</div><div class="t">혈액검사: TSH 5.4 H, MCV 101 H, MCH 32.3 H, 요소 2.7 L, 그 외 정상</div></div>
+    <div class="ev cp"><div class="d">2026-08-20</div><div class="t">글 5 · 혈액검사·CT 공개, “NED처럼 보인다”, MMS 계획, 신앙 간증</div></div>
+    <div class="ev bad"><div class="d">2026-10 초</div><div class="t">10-03 인도 출국 → 도착 후 부분 장폐색, 구토 후 해소. 출국 전 A형 독감, 손가락 부상</div><div class="s">인도에 간 목적은 원문에 없음. 11-27까지 적어도 약 8주 체류</div></div>
+    <div class="ev good"><div class="d">2026-11-27</div><div class="t">인도: 혈액검사 + 경질·경복부 초음파 “완전히 깨끗함”, 갑상선 정상, CA 표지자 양호</div><div class="s">검사 장소: 인도 (호주 담당 의료진의 검사가 아님)</div></div>
+    <div class="ev cp"><div class="d">2026-11-27</div><div class="t">글 6 · 결과 보고 (반응 99, 댓글 23)</div></div>
+  </div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 날짜 대조</span>
+    <ol>
+      <li>5번 글의 “11월에 검사와 CA 혈액검사를 하겠다”는 계획과 6번 글의 11월 검사는 이어집니다. 다만 11월에 CT·MRI·PET 같은 단면 영상을 찍었다는 기록은 없습니다.</li>
+      <li>Jenni는 “프로토콜을 약 12개월 했다”고 썼습니다. 진단(2025-06)부터 세면 수술(2026-04) 전후까지입니다. 원문에는 수술 전에 다른 표준치료를 받았다는 기록이 없습니다. 이 기간에 종양은 “자라면서 장을 누르기 시작했다”(6번 글)고 적혀 있습니다.</li>
+      <li>6월 CT의 “전에 보이던 그물막 결절 3개가 뚜렷하지 않다”는 소견은, 4월 수술에서 그물막 결절 3개를 떼어 냈다는 Jenni의 진술과 맞습니다. 판독의는 수술 사실을 모른 채 읽었습니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§03 · DECISION POINT</div>
+  <h2>갈림길: 표준 경로와 Jenni의 경로</h2>
+  <div class="win"><div class="h" style="background:var(--mech-bg);color:var(--mech)">공통 출발점 · 2026-04 종양 절제술 후</div><div class="b"><p>고등급 장액성암, 세척 세포진 악성 → FIGO 1C3기. 그물막·자궁·후복막 림프절 등은 체계적으로 평가되지 않음 → “불완전 병기”.</p></div></div>
+  <div class="tm">
+    <div class="win" style="margin:0"><div class="h" style="background:var(--tool-bg);color:var(--tool)">경로 A · 의료진 권고</div><div class="b">
+      <p>① 완전 병기 결정 수술(자궁 전절제, 반대쪽 부속기, 그물막 절제, 복막 생검, 림프절 평가) → 실제 병기 확정</p>
+      <p>② 백금 기반 보조항암(원문: “25회”)</p>
+      <p class="small" style="margin:0">목적: 숨은 병변의 확인과 재발 위험 감소</p></div></div>
+    <div class="win" style="margin:0"><div class="h" style="background:var(--evid-bg);color:var(--evid)">경로 B · Jenni의 선택</div><div class="b">
+      <p>① 추가 수술 없음 → 병기 1C3(불완전)로 남음</p>
+      <p>② 항암 없음 → 프로토콜 유지 용량 + 생활요법 + 해독 + 상담 + 신앙</p>
+      <p class="small" style="margin:0">근거(본인): “누구나 미세한 세포는 있다”, 의료진의 “예측”을 받아들이지 않음</p></div></div>
+  </div>
+  <div class="src"><span class="who">SOURCE · 5번 글</span>종양내과 팀과 외과의는 병기 결정을 시작하고 싶어 했는데 저는 거절했어요. 그건 그물막 수술 제거, 자궁 전체 적출, 백금 기반 항암 시작, 그리고 또 무엇이 있을지 모를 일들을 뜻했으니까요.<span class="en">“The oncology team and surgeon wanted to begin staging and I said no as this would have involved surgical removal of my omentum full hysterectomy and starting platinum based chemo and goodness only knows what else”</span></div>
+  <div class="src"><span class="who">SOURCE · 6번 글</span>종양을 떼어 낸 뒤 종양내과 팀은 병기 결정 수술과 항암 25회를 시작하라고 강하게 압박했지만 저는 거절했어요…. 저는 주님을 신뢰했고 Zahrah의 조언에도 힘을 얻었어요.<span class="en">“After the removal of the tumour I was under heavy pressure from the oncology team to begin staging operations and twenty five rounds of chemo but I said no .... I had confidence in the Lord and was also encouraged by Zahra's advice”</span></div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 배경 근거</span>
+    <ol>
+      <li><b>FIGO 1C3.</b> 2014년 FIGO 개정에서 1C기는 수술 중 피막 파열(1C1), 수술 전 피막 파열 또는 표면 침범(1C2), 복수·복강 세척액의 악성 세포(1C3)로 나뉩니다. Jenni의 판독지 표기와 “세척액이 악성으로 바뀌었다”는 진술은 1C3 정의와 일치합니다.</li>
+      <li><b>“불완전 병기”의 의미.</b> 초기로 보이는 난소암에서 완전 병기 결정 수술을 하면 숨어 있던 병변이 발견되어 병기가 올라가는 경우가 있습니다. 그래서 문헌은 불완전 병기 환자에게 재병기 수술을 먼저 고려하고, 환자가 이를 거절하면 보조항암을 고려하는 것이 합리적이라고 정리합니다(Tropé & Kaern 2007).</li>
+      <li><b>보조항암의 효과 크기.</b> ICON1 10년 추적에서 초기 난소암 보조항암은 무재발생존 HR 0.69, 전체생존 HR 0.71이었고, 절대치로 무재발생존 약 10%p, 전체생존 약 9%p 개선이었습니다. 고위험군(1C기 고등급 등)에서는 전체생존 개선이 약 18%p로 더 컸을 수 있다고 보고했습니다(Collinson 2014). 2026년 리뷰도 1C기 고등급 장액성암에서는 보조항암이 결과를 개선할 수 있다고 보며, 다른 조직형과 달리 생략 근거는 부족하다고 정리합니다(Dagher 2026).</li>
+      <li><b>“25회”.</b> 초기 고위험 난소암의 표준 보조항암은 보통 카보플라틴·파클리탁셀 3~6주기(cycle)이며, GOG-157이 3주기와 6주기를 비교했습니다. 주 단위 분할 투여를 하면 주사 횟수가 늘 수 있으므로, “25회”가 무엇을 센 숫자인지는 원문만으로 알 수 없습니다.</li>
+      <li>위 숫자는 집단 평균입니다. 보조항암 없이도 재발하지 않는 사람이 있고, 항암을 해도 재발하는 사람이 있습니다. 개인의 재발 위험은 조직형·BRCA/HRD 상태·완전 병기 결과에 따라 달라지며, 이 정보는 원문에 없습니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§04 · RECORD</div>
+  <h2>원문 기록: CT 판독지와 혈액검사</h2>
+  <h3>CT 흉부·복부·골반 — 2026-06-24 (판독 서명 06-29) · 전문 번역</h3>
+  <div class="panel" style="font-size:.92rem">
+    <p><b>임상 정보</b> 불완전하게 병기 결정된 1C3기 고등급 장액성 나팔관암. 수술 전 계획용.</p>
+    <p><b>기법</b> 조영 증강 흉부·복부 CT.</p>
+    <p><b>원발 부위</b> 골반 아래쪽에서 자궁과 장 고리 사이의 뚜렷한 지방층이 사라진 불균질한 모습. 난소 조직도 CT에서 잘 구분되지 않아 정확히 측정·정의하기 어려움. 수술을 받았는가? 골반 중앙 아래쪽에 피하 흉터가 보이는 듯함. 그러나 임상 정보에는 수술 전 검사라고 적혀 있음.</p>
+    <p><b>림프절</b> 의미 있는 림프절 없음.</p>
+    <p><b>전이</b> 이전에 보였던 우측 전방 그물막 결절은 더 이상 뚜렷하지 않음. S1 척추체에 9mm 경화성 병변. 종판에 닿지 않음. 암종이 있는 상황에서 전이를 완전히 배제할 수는 없으나 병변은 비특이적. 가장 최근 복부 CT(2025-07-18)에서도 비슷함. 확정적 원격 전이를 시사할 근거 없음.</p>
+    <p><b>기타</b> 흉부: 경화·흉수 없음. 우중엽 선상 아분절 무기폐. 좌측 부신이 부피가 크나 확정적 종괴 없음, 안정성 확인을 위해 재검토 가능. 복부: 간·비장·우측 부신 특이 소견 없음. 양측 수신증 없음. 의미 있는 복수 없음. 하부 요추 퇴행성 변화. S1 골섬.</p>
+    <p style="margin:0"><b>결론</b> 골반 아래쪽 소장 고리들이 뚜렷한 지방층 없이 엉겨 붙어 있음. 자궁과 한데 섞여 있어 분리된 난소 종괴를 알아보기 매우 어려움. 국소 평가는 골반 MRI가 가장 좋음. 골반 바깥 의미 있는 림프절 질환 없음. 이전 우측 그물막 결절 3개는 이번 검사에서 뚜렷하지 않음. S1의 9mm 불확정 병변은 2025-07 이후 안정. 좌측 부신 비대, 확정적 종괴 없음, 재검토 가능.</p>
+  </div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 판독지 읽기</span><p>이 판독지는 “재발 없음”과 “확인 필요”가 함께 들어 있습니다. 재발을 시사하는 확정 소견은 없지만, ① 골반(수술 부위)은 장 유착 때문에 CT로 평가가 어렵고 MRI를 권했으며, ② S1 병변과 좌측 부신은 추적 대상으로 남겼습니다. Jenni는 이 결과를 “NED처럼 보인다”로 요약했습니다. 권고된 MRI와 재검을 했는지는 원문에 없습니다.</p></div>
+
+  <h3 style="margin-top:22px">혈액검사 — 2026-08-18 채혈 (사진 8장 전사)</h3>
+  <p class="small">결과지 임상 메모: “post salpingeal tu and monitoring”(나팔관 종양 수술 후 경과 관찰). CA-125는 이 묶음에 없음.</p>
+  <div class="tw"><table>
+    <tr><th>분류</th><th>항목</th><th>결과</th><th>기준</th><th>판정</th></tr>
+    <tr><td>갑상선</td><td>TSH</td><td>5.4</td><td>0.40–4.00 mU/L</td><td class="hold">H</td></tr>
+    <tr><td></td><td>Free T4 / Free T3</td><td>10.9 / 3.7</td><td>9.0–19.0 / 2.6–6.0 pmol/L</td><td>정상</td></tr>
+    <tr><td>혈액</td><td>Hb / RBC / Hct</td><td>121 / 3.8 / 0.38</td><td>119–160 g/L / 3.8–5.8 / 0.35–0.48</td><td>정상(하한 근처)</td></tr>
+    <tr><td></td><td>MCV / MCH</td><td>101 / 32.3</td><td>80–100 fL / 27.0–32.0 pg</td><td class="hold">H / H</td></tr>
+    <tr><td></td><td>MCHC / RDW</td><td>318 / 11.9</td><td>310–360 / 10.0–15.0</td><td>정상</td></tr>
+    <tr><td></td><td>WBC (Neut · Lymph · Mono · Eos · Baso)</td><td>4.9 (2.87 · 1.35 · 0.39 · 0.20 · 0.07)</td><td>4.0–11.0</td><td>정상</td></tr>
+    <tr><td></td><td>Platelets / ESR</td><td>293 / 6</td><td>150–450 / 1–20 mm/h</td><td>정상</td></tr>
+    <tr><td>생화학</td><td>Na · K · Cl · HCO₃</td><td>139 · 3.9 · 107 · 28</td><td>—</td><td>정상</td></tr>
+    <tr><td></td><td>Urea / Creatinine / eGFR</td><td>2.7 / 53 / &gt;90</td><td>3.0–8.5 / 45–85 / &gt;59</td><td class="hold">Urea L</td></tr>
+    <tr><td></td><td>Uric acid · Ca(보정) · PO₄</td><td>0.19 · 2.31 · 1.20</td><td>—</td><td>정상</td></tr>
+    <tr><td></td><td>Bilirubin · ALP · GGT · LDH</td><td>8 · 90 · 16 · 177</td><td>3–15 · 30–115 · 5–35 · 120–250</td><td>정상</td></tr>
+    <tr><td>영양</td><td>Serum folate / Active B12</td><td>25.4 / 114</td><td>&gt;6.0 / &gt;35</td><td>정상</td></tr>
+    <tr><td></td><td>25-OH Vitamin D</td><td>105</td><td>50–160 nmol/L</td><td>정상</td></tr>
+    <tr><td>대사</td><td>HbA1c</td><td>4.9% (30 mmol/mol)</td><td>4.0–6.0%</td><td>정상</td></tr>
+  </table></div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 수치 배경</span>
+    <ol>
+      <li><b>MCV·MCH 상승(“MC readings”).</b> 대적혈구증의 흔한 원인은 B12·엽산 결핍, 음주, 간질환, 갑상선기능저하, 일부 약물입니다. Jenni의 B12·엽산은 정상이고 간 수치도 정상입니다. 갑상선기능저하가 동반되어 있었다는 점은 원인 후보 중 하나입니다. 결과지의 설명란은 이 항목에 따로 언급이 없습니다.</li>
+      <li><b>TSH 5.4.</b> 결과지 설명은 “의미 있게 높지 않음, 무증상(준임상) 갑상선기능저하, 3~6개월 뒤 재검”입니다. 처음 TSH 105, TPO 1000이라는 수치는 본인 진술이며 결과지는 공개되지 않았습니다. TPO 항체 고역가는 자가면역 갑상선염(하시모토병)에서 흔합니다. 레보티록신 등 약 복용 여부는 원문에 없습니다.</li>
+      <li><b>요오드.</b> Jenni는 “요오드 같은 것을 계속해야 하나”라고 물었습니다. 영양학 리뷰는 만성적인 요오드 과잉 섭취가 자가면역 갑상선염을 유발·악화할 수 있다고 정리합니다(Rayman 2019, Hu & Rayman 2017). 반면 셀레늄은 TPO 항체를 낮출 수 있다는 근거가 있습니다. Jenni가 무엇을 얼마나 먹었는지는 원문에 없습니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§05 · WHAT EACH TEST CAN SEE</div>
+  <h2>“깨끗하다”를 만든 검사들</h2>
+  <div class="tw"><table>
+    <tr><th>시점</th><th>검사</th><th>원문 결과</th><th>이 검사로 보기 어려운 것 (배경)</th></tr>
+    <tr><td>2026-06</td><td>조영 CT</td><td>재발 확정 소견 없음 · 골반 평가 곤란 → MRI 권고</td><td>작은 복막 파종, 유착된 골반 내부</td></tr>
+    <tr><td>2026-08</td><td>일반 혈액검사</td><td>대부분 정상</td><td>종양 상태를 직접 반영하지 않음 (CA-125 미포함)</td></tr>
+    <tr><td>2026-11 · 인도</td><td>CA 표지자 포함 혈액</td><td>“아주 좋음” (수치 미공개)</td><td>표지자 정상 재발이 존재</td></tr>
+    <tr><td>2026-11 · 인도</td><td>경질·경복부 초음파</td><td>“이 부위들은 완전히 깨끗함”</td><td>상복부·복막 표면의 작은 병변, 장에 가려진 부위</td></tr>
+  </table></div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 검사 정확도 배경</span>
+    <ol>
+      <li>재발 의심 상피성 난소암 121명 연구에서 재발 발견 민감도는 PET/CT 82%, CA-125 59%, 기존 영상(CT 등) 69%였습니다. CA-125가 기준치 이내인데 재발이 있는 환자가 상당수 있었습니다(Antunovic 2012).</li>
+      <li>PET/CT도 복막의 작은 병변은 놓칠 수 있다고 리뷰는 정리합니다(Kumar Dhingra 2012). 초음파는 골반 장기를 보는 데는 유용하지만 복강 전체를 평가하는 표준 검사로 쓰이지는 않습니다.</li>
+      <li>참고로 그룹 Files의 문서 「Preparing for a scan」(2026-10-22 업로드)은 PET 48시간 전 펜벤·메벤·베르베린·메트포르민 중단, CT만 찍을 때는 펜벤 계속, 검사 2시간 전 멜라토닌 300mg을 안내합니다. 이 문서는 Jenni의 6월 CT와 11월 검사보다 뒤 또는 직전에 올라왔고, Jenni가 PET를 찍었다는 기록은 없습니다.</li>
+      <li>정리하면, 11월 결과는 “검사한 범위 안에서 이상이 보이지 않았다”는 뜻입니다. 단면 영상 추적 결과는 아직 원문에 없습니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§06 · REGIMEN AS RECORDED</div>
+  <h2>Jenni가 기록한 보완요법</h2>
+  <p class="small">Jenni가 쓴 그대로입니다. 프로토콜의 구체 구성과 용량은 Jenni가 적지 않았습니다. 이름이 나온 물질은 모두 <b>예시(illustrative)</b>이며 권고가 아닙니다.</p>
+  <div class="tw"><table>
+    <tr><th>범주</th><th>원문 기록</th><th>시기 · 출처</th></tr>
+    <tr><td>프로토콜</td><td>“on protocol for about 12 months approx” → “maintenance dosing now”. 그룹 성격상 펜벤다졸 포함(3번 글에서 펜벤다졸 언급)</td><td>2025-06~ · 3·5번 글</td></tr>
+    <tr><td>간 지원(문의)</td><td>MCP(PectaSol) 제품 확인. 피세틴으로 대체 가능한지 물음(→ “아니요”)</td><td>2026-03 · 1번 댓글</td></tr>
+    <tr><td>보충제</td><td>DIM, 비타민 C, 타트체리 추출물, L-티로신, 멜라토닌(BulkSupplements 구매). DIM 장기 복용 여부를 물음</td><td>2026-03 · 4·5번 글</td></tr>
+    <tr><td>갑상선</td><td>Zahrah의 권고(구체 내용 미기재), “요오드 등”</td><td>5번 글</td></tr>
+    <tr><td>과거 경험</td><td>락토페린 → “철분 수치가 크게 올라 중단”</td><td>1번 댓글</td></tr>
+    <tr><td>물리요법</td><td>HBOT, 적외선 사우나, 냉수욕 주 2회(약 3개월), 리바운딩, 운동</td><td>5·6번 글</td></tr>
+    <tr><td>식단</td><td>“complete dietary changes”</td><td>5·6번 글</td></tr>
+    <tr><td>해독</td><td>간·담낭 청소(과거, 재시도 고려), MMS 목욕·질 세척·방울(계획), “정기적으로 해독”</td><td>1번 댓글 · 5·6번 글</td></tr>
+    <tr><td>심리·영성</td><td>정서적 촉발 요인 다루기, 기도·설교, 부정적 반응을 보이는 사람과 대화하지 않기</td><td>5·6번 글</td></tr>
+    <tr><td>상담</td><td>Zahrah와 2회 (“프로토콜 조정”)</td><td>5·6번 글</td></tr>
+  </table></div>
+  <div class="flag"><span class="lbl">LIMIT · 안전 근거</span>
+    <ul>
+      <li><b>MMS(아염소산나트륨 → 이산화염소).</b> 섭취 후 메트헤모글로빈혈증, 용혈성 빈혈, 신부전 사례가 보고되어 있습니다(Zhen & Hakmeh 2021). 미국 FDA는 섭취하지 말라고 경고했습니다. 질 세척은 점막 자극 위험이 있습니다. 항암 효과를 보인 사람 대상 근거는 없습니다.</li>
+      <li><b>간·담낭 청소.</b> 다량의 엡솜염(삼투성 설사)과 올리브유를 쓰는 방법입니다. 배출되는 “돌”의 실체에 대해서는 이견이 있으며 이 문서는 확인하지 않았습니다. 탈수, 전해질 이상, 담석 보유자의 담관 폐쇄 위험이 있습니다. 안내문 스스로도 “전문가 감독 없이는 권하지 않는다”고 씁니다.</li>
+      <li><b>펜벤다졸과 간 수치.</b> 1번 글 댓글에서 Gary는 유지 용량 222mg에서 간 수치가 다시 올랐다고 썼습니다. 펜벤다졸 자가 복용 후 약물성 간 손상 증례가 보고되어 있습니다(Yamaguchi 2021).</li>
+      <li><b>부분 장폐색.</b> 6월 CT의 골반 장 유착 소견과 10월의 부분 장폐색 사이의 관계는 원문만으로 알 수 없습니다. 난소암에서 장폐색은 수술 후 유착과 재발 모두의 신호일 수 있어, 반복되면 의학적 평가가 필요합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§06-B · GROUP DOCUMENT</div>
+  <h2>그룹 「Full Protocol」 (rev. 10/24) 요약</h2>
+  <p class="small">「FULL PROTOCOL — Fenbendazole Cancer Support Group」 ©2024, rev. 10/24, 14쪽. 그룹 Files에는 2025-04-21에 Zahrah가 올린 이 판본 하나만 있습니다(2026-12-01 정리자 확인). 문서에 적힌 그대로 옮기며, <b>Jenni가 이대로 복용했다는 원문 기록은 없습니다.</b> → <a href="https://davidkangkr.github.io/positive-progress-case-studies/Full%20Protocol%20(2024)%20(1)%20(3).pdf">원본 PDF</a></p>
+  <div class="tw"><table>
+    <tr><th>항목</th><th>문서의 복용법</th><th>문서가 내세우는 근거·목적</th><th>Jenni 원문과의 겹침</th></tr>
+    <tr><td>펜벤다졸</td><td>222~250mg 1회/일 시작 → 5일마다 증량 → 1000mg 2회/일. “1000~2000mg/일이 암에 큰 도움”. 지방과 함께</td><td>미세소관 교란, GLUT 하향, 혈관신생 억제, p53. “치사량을 찾을 수 없었다”. 간 기능(CMP) 주기 확인, “의사 없이 온라인 주문 가능”</td><td><span class="tag t-src">펜벤 사용 확인</span> 용량 미상</td></tr>
+    <tr><td>TUDCA</td><td>500~1000mg, 1~2회/일, 공복</td><td>간·담낭 보호</td><td>언급 없음</td></tr>
+    <tr><td>세라펩타제 또는 MCP</td><td>세라펩타제 12만~25만 SPU 2회/일 공복 / MCP 15g/일 2~3회 분할 공복. 항응고제 복용 시 MCP</td><td>“죽은 세포·다이오프 제거”, 해독 반응 완화</td><td><span class="tag t-src">PectaSol 확인</span></td></tr>
+    <tr><td>종합비타민</td><td>라벨대로</td><td>펜벤 효능 증가 주장</td><td>— (비타민 C 단일제 언급)</td></tr>
+    <tr><td>오메가3</td><td>1000mg 이상/일, 식사와 함께</td><td>면역영양</td><td>언급 없음</td></tr>
+    <tr><td>약용버섯</td><td>1000~2000mg, 2~4회/일, 2종 이상</td><td>베타글루칸</td><td>언급 없음</td></tr>
+    <tr><td>고용량 멜라토닌</td><td>최소 300mg, “1000mg 이상 분할” 의견 소개. 방사선 검사 2시간 전 300mg</td><td>p53, 미토콘드리아</td><td><span class="tag t-src">멜라토닌 확인</span> 용량 미상</td></tr>
+    <tr><td>커큐민</td><td>600mg 이상, 2회/일</td><td>신호전달 조절</td><td>언급 없음</td></tr>
+    <tr><td>CBD/CBG</td><td>50mg 이상/일</td><td>성장·혈관신생 억제</td><td>언급 없음</td></tr>
+    <tr><td>유산균</td><td>100억 CFU 이상/일</td><td>장 면역</td><td>언급 없음</td></tr>
+    <tr><td>마그네슘 클렌즈</td><td>1000mg 이상, 취침 전. 설사·활동성 IBS 시 금기</td><td>“장에 갇힌 독소 5~20파운드” 주장</td><td>언급 없음</td></tr>
+  </table></div>
+  <p class="small">문서에 없는 것: 하루 일정표, 유지 단계, 수술·항암과의 병용 안내. Jenni가 쓴 DIM·타트체리·L-티로신·요오드·락토페린은 이 문서에 없습니다.</p>
+  <div class="flag"><span class="lbl">LIMIT · 문서 용량의 안전 배경</span>
+    <ul>
+      <li>펜벤다졸 목표 2000mg/일은 Joe Tippens 프로토콜(222mg/일)의 약 9배입니다. 사람 대상 용량 연구는 없고, 자가 복용 후 약물성 간 손상 증례가 있습니다(Yamaguchi 2021). 같은 스레드에서 Gary는 222mg 유지 용량에서도 간 수치가 올랐다고 썼습니다.</li>
+      <li>세라펩타제는 섬유소 분해 효소로 소개되며, 문서도 항응고제 복용자에게는 MCP를 권합니다. 수술 전후 출혈 위험과 관련해 의료진과의 확인이 필요한 항목입니다.</li>
+      <li>커큐민은 산화 기전 항암제와의 병용이 논쟁입니다(Ashley 사례의 Pathway 2 중단 안내 참고). 이 문서에는 항암 병용 안내가 없습니다.</li>
+      <li>고용량 멜라토닌(300~1000mg)의 방사선 보호 효과에 대한 사람 대상 근거는 이 문서 범위에서 확인하지 않았습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§06-C · CURATOR'S INFERENCE</div>
+  <h2>Jenni의 복용 구성 추정 (3단계)</h2>
+  <div class="est"><span class="lbl">정리자 추정 · 꿈많은사람2</span><p style="margin:0">아래는 Jenni의 글도, AI의 배경 정보도 아닌 <b>정리자의 추정</b>입니다. 근거 칸과 빈칸을 함께 적어 독자가 추정의 강도를 직접 판단할 수 있게 했습니다.</p></div>
+  <div class="tw"><table>
+    <tr><th>단계 · 시기</th><th>추정 복용</th><th>추정 근거 (원문)</th><th>비어 있는 부분</th></tr>
+    <tr><td><b>① Joe Tippens 프로토콜</b><br>2025-06 ~ 2026-02</td><td>펜벤다졸 222mg/일 매일(JT 기본). Ultra Botanica Pathways 또는 그 성분(커큐민·퀘르세틴·피세틴 등) 일부 가능성</td><td>① 진단 직후 프로토콜 시작, 그룹 가입은 8개월 뒤(2026-02-28) ② 가입 이틀 뒤 “MPC가 뭐예요?” — Full Protocol 핵심 성분을 모름. JT 프로토콜에는 MCP 없음 ③ “시트러스 펙틴 대신 피세틴?” — 피세틴은 JT Pathway 4 성분, 이미 보유한 것으로 보임 ④ 펜벤 사용은 3번 글로 확인</td><td>Joe·JT 직접 언급 없음. Pathways 사용 여부 미상</td></tr>
+    <tr><td><b>② 그룹 Full Protocol + Zahrah 맞춤</b><br>2026-03 ~ 06경</td><td>Full Protocol의 틀(펜벤 증량, MCP, TUDCA, 고용량 멜라토닌 등) + 맞춤분(요오드, L-티로신, DIM)</td><td>① 가입 직후 PectaSol 확인 → Zahrah “네” ② 같은 글에서 Zahrah가 Full Protocol 복용 순서 안내 ③ “상담 2회로 프로토콜 조정”(Jenni), “개인 맞춤 프로토콜”(Zahrah) ④ 갑상선 관련 항목은 Full Protocol 밖 → 맞춤분 ⑤ Files의 Full Protocol은 한 판본뿐 → Jenni가 본 문서와 동일</td><td>상담 날짜, 실제 펜벤 최대 용량, TUDCA 복용 여부 미상. 2026-04 수술과 겹침</td></tr>
+    <tr><td><b>③ 유지 용량(관리 모드)</b><br>2026-06경 ~</td><td>펜벤다졸 222mg/일 안팎 — 처음 시작한 JT 기본 용량으로 돌아간 관리 모드</td><td>① “약 12개월 뒤 지금은 유지 용량”(2026-08 글) → 2025-06 + 12개월 ≈ 2026-06 ② Full Protocol에 유지 단계 없음 → 다른 기준 필요 ③ 같은 스레드에서 그룹 회원 Gary “유지 용량 펜벤 222mg” = JT 하루 용량과 동일</td><td>JT 공식 프로토콜 페이지에는 유지 단계가 따로 없음 → “JT 관리 모드”와 “그룹 유지 기준”을 구분할 수 없음(둘 다 222mg 안팎). 보충제 지속 범위 미상</td></tr>
+  </table></div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 추정이 맞다면 생기는 사실</span>
+    <ol>
+      <li>Full Protocol 수준의 고용량(최대 2000mg/일)은 약 3개월, 2026-04 수술 전후에 집중됩니다. 그 앞 8개월과 뒤는 222mg/일 수준입니다.</li>
+      <li>수술 전 약 10개월 동안 종양은 “자라면서 장을 누르기 시작했다”(6번 글)고 적혀 있습니다. 이 기간은 추정 ①(JT 기본 용량) 구간에 해당합니다.</li>
+      <li>이 추정으로도 지금의 결과에 무엇이 기여했는지는 분리할 수 없습니다(§09).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§07 · EVIDENCE GRADING</div>
+  <h2>이 사례에 나온 주장의 근거 수준</h2>
+  <p class="small">A: 무작위 시험/메타분석 · B: 대규모 관찰 연구 · C: 소규모 연구·기전 근거 · D: 전임상·증례·개인 경험</p>
+  <div class="tw"><table>
+    <tr><th>주장 (누가)</th><th>등급</th><th>배경</th></tr>
+    <tr><td>보조항암 없이 보완요법으로 7개월째 재발 소견 없음 (Jenni)</td><td><span class="grade gD">D</span></td><td>단일 증례 · 추적 짧음 · 단면 영상 미확인 · 병기 불완전</td></tr>
+    <tr><td>초기 고위험 난소암에서 보조항암이 생존을 개선 (의료진 권고의 근거)</td><td><span class="grade gA">A</span></td><td>ICON1/ACTION 무작위 시험, 10년 추적</td></tr>
+    <tr><td>Zahrah의 권고로 TSH 105→정상, TPO 1000→22 (Jenni)</td><td><span class="grade gD">D</span></td><td>본인 진술 · 권고 내용·병용 약 미기재 · 8월 결과지는 TSH 5.4 확인</td></tr>
+    <tr><td>MCP·세라펩타제가 죽은 세포를 청소해 간·신장 부담을 줄임 (Zahrah)</td><td><span class="grade g0">—</span></td><td>사람 대상 근거 확인 안 됨</td></tr>
+    <tr><td>펜벤·메벤·이버멕틴 모두 간에서 비슷하게 대사 (Zahrah)</td><td><span class="grade gC">C</span></td><td>벤즈이미다졸계는 간 대사가 주 경로라는 약리 일반론. 이버멕틴은 계열이 다름</td></tr>
+    <tr><td>간 청소로 작은 돌 수백 개 배출 (Jenni)</td><td><span class="grade gD">D</span></td><td>개인 경험 · 배출물의 실체 논쟁</td></tr>
+    <tr><td>MMS 해독 (Jenni의 계획)</td><td><span class="grade g0">—</span></td><td>효과 근거 없음 · 독성 증례 보고</td></tr>
+    <tr><td>FECO로 4년 NED (Claire)</td><td><span class="grade gD">D</span></td><td>댓글 한 줄 · 암종·병행치료 미기재</td></tr>
+  </table></div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§08 · COMMENT LANDSCAPE</div>
+  <h2>댓글 81개 지형도</h2>
+  <div class="stat">
+    <div><b>81</b><span>수집 댓글·답글</span></div>
+    <div><b>23</b><span>Zahrah (28%)</span></div>
+    <div><b>18</b><span>Jenni 본인 (22%)</span></div>
+    <div><b>99</b><span>6번 글 반응</span></div>
+  </div>
+  <h3>6번 글 첫 댓글 15개 분류 (정리자 분류)</h3>
+  <div class="bars">
+    <div class="bar"><div class="bl"><span>신앙의 축하·찬양 (Zahrah 언급 2개 포함)</span><span>12</span></div><div class="bt"><div class="bf" style="width:80%;background:var(--src)"></div></div></div>
+    <div class="bar"><div class="bl"><span>항암을 한 것에 대한 후회</span><span>1</span></div><div class="bt"><div class="bf" style="width:6.7%;background:var(--lim)"></div></div></div>
+    <div class="bar"><div class="bl"><span>다른 요법 경험담 (FECO)</span><span>1</span></div><div class="bt"><div class="bf" style="width:6.7%;background:var(--evid)"></div></div></div>
+    <div class="bar"><div class="bl"><span>질문 (갑상선 → 유료 상담 안내로 이어짐)</span><span>1</span></div><div class="bt"><div class="bf" style="width:6.7%;background:var(--tool)"></div></div></div>
+  </div>
+  <h3>논점이 된 대화</h3>
+  <div class="src"><span class="who">SOURCE · 1번 글 · Craig ↔ Zahrah</span>“지식의 도서관 같아요. 의사세요?” → “제 전문 교육과 임상 경력에는 한의학, 약초학, 영양학, 전인적 해독 요법, 뉴로피드백이 있어요.”</div>
+  <div class="src"><span class="who">SOURCE · 6번 글 · 익명 회원③ ↔ Jenni</span>“항암에 굴복하지 않으셔서 정말 기뻐요. 저는 종양을 다 떼어 냈을 때 항암을 하지 말았어야 했는데.” → Jenni: “후회하며 살지 마세요. 그때는 그게 최선이라고 생각한 걸 하신 거예요…. 저도 종양을 떼어 내지 않으려고 했는데 결국 하기로 했어요.”</div>
+  <div class="src"><span class="who">SOURCE · 6번 글 · Cara ↔ Zahrah</span>“하시모토병이 있는데 갑상선을 어떻게 고쳤는지 알려 줄 수 있나요?” → “그녀는 저와 상담 예약을 했고 저는 개인 맞춤 프로토콜로 그녀를 도왔어요. 아래 링크에서 건강 상담을 예약할 수 있어요.” (상점 링크, 주소 생략)</div>
+  <div class="ai"><span class="lbl">AI 클로드 주석 · 지형도에서 보이는 사실</span>
+    <ol>
+      <li>질문에 대한 답의 대부분은 한 사람(Zahrah)에게서 나왔고, 그 근거는 주로 그룹의 “Full Protocol” 파일이었습니다. Jenni는 휴대폰으로 그 파일을 열 수 없다고 했습니다.</li>
+      <li>5번 글의 구체적 질문(MMS, 요오드 중단 시점, DIM 장기 복용, 야간 발한, MCV)에는 답이 없었습니다. 11월 글의 갑상선 질문은 유료 상담 안내로 이어졌습니다.</li>
+      <li>보조항암 거절이라는 결정에 대해 반대 의견이나 질문을 단 댓글은 없었습니다. 댓글 중 유일하게 반대 방향의 경험(“항암을 한 것을 후회”)도 거절을 지지하는 쪽이었습니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="idx">§09 · LIMITS</div>
+  <h2>이 정리가 할 수 없는 것</h2>
+  <ul class="lim">
+    <li><span class="tag t-lim">병리</span> 수술 병리 보고서, 종양 크기, BRCA/HRD 상태, 수술 전후 CA-125 수치가 없어 재발 위험을 개별화할 수 없습니다.</li>
+    <li><span class="tag t-lim">진단 경로</span> 2025-06 진단이 어떤 검사로 이루어졌는지, 수술 전 10개월간 종양 크기 변화가 어땠는지 원문에 없습니다.</li>
+    <li><span class="tag t-lim">11월 결과</span> 결과지가 공개되지 않았고, 검사자의 말을 Jenni가 옮긴 것입니다. 검사는 인도에서 받았으며, 인도에 간 목적은 원문에 없습니다.</li>
+    <li><span class="tag t-lim">추적 기간</span> 수술 후 약 7개월입니다. 고등급 장액성암의 재발은 수년에 걸쳐 일어날 수 있어 이 시점의 결과로 장기 결과를 말할 수 없습니다.</li>
+    <li><span class="tag t-lim">인과</span> 수술(종양 제거)·프로토콜·생활요법·신앙 중 무엇이 지금의 결과에 기여했는지 분리할 수 없습니다. 수술로 육안 병변이 제거되었다는 점이 가장 큰 교란 변수입니다.</li>
+    <li><span class="tag t-lim">수집</span> 페이스북 표시 82개 중 81개만 수집되었습니다.</li>
+  </ul>
+</section>
+
+<section class="close reveal">
+  <p>같은 갈림길에서 사람마다 다른 길을 고릅니다.<br>그 선택을 대신 내려 줄 수는 없지만, 갈림길의 표지판을 정확히 읽게 도울 수는 있습니다.</p>
+</section>
+
+<section class="reveal">
+  <div class="idx">REFERENCES</div>
+  <h2>원문과 인용 논문</h2>
+  <ul class="refs">
+    <li>Jenni의 글 6개 (Facebook 비공개 그룹 「Fenbendazole - Cancer Support Group」)<br>
+      <a href="https://www.facebook.com/groups/571907882601516/posts/823133534145615/">#1</a> ·
+      <a href="https://www.facebook.com/groups/571907882601516/posts/824705333988435/">#2</a> ·
+      <a href="https://www.facebook.com/groups/571907882601516/posts/826316580493977/">#3</a> ·
+      <a href="https://www.facebook.com/groups/571907882601516/posts/836304696161832/">#4</a> ·
+      <a href="https://www.facebook.com/groups/571907882601516/posts/965423546583279/">#5</a> ·
+      <a href="https://www.facebook.com/groups/571907882601516/posts/1058679153924384/">#6</a></li>
+    <li>Prat J. <a href="https://pubmed.ncbi.nlm.nih.gov/24219974/">Staging classification for cancer of the ovary, fallopian tube, and peritoneum.</a> Int J Gynaecol Obstet. 2014.<span class="why">§03 · FIGO 1C3 정의</span></li>
+    <li>Zeppernick F, Meinhold-Heerlein I. <a href="https://pubmed.ncbi.nlm.nih.gov/25082067/">The new FIGO staging system for ovarian, fallopian tube, and primary peritoneal cancer.</a> Arch Gynecol Obstet. 2014.<span class="why">§03 · 1C1/1C2/1C3 구분</span></li>
+    <li>Collinson F 외. <a href="https://pubmed.ncbi.nlm.nih.gov/24631948/">Optimal treatment of early-stage ovarian cancer.</a> Ann Oncol. 2014.<span class="why">§03 · ICON1 10년 추적, 보조항암 효과 크기</span></li>
+    <li>Tropé C, Kaern J. <a href="https://pubmed.ncbi.nlm.nih.gov/17617522/">Adjuvant chemotherapy for early-stage ovarian cancer: review of the literature.</a> J Clin Oncol. 2007.<span class="why">§03 · 불완전 병기 시 재병기 수술 / 거절 시 보조항암, GOG-157</span></li>
+    <li>Dagher C, Jang M, Nasioudis D. <a href="https://pubmed.ncbi.nlm.nih.gov/41775562/">De-escalation in stage IC epithelial ovarian cancer: adjuvant treatment.</a> Int J Gynecol Cancer. 2026.<span class="why">§03 · 1C기 조직형별 보조항암 생략 근거</span></li>
+    <li>Antunovic L 외. <a href="https://pubmed.ncbi.nlm.nih.gov/22785525/">Revisiting the clinical value of 18F-FDG PET/CT in detection of recurrent epithelial ovarian carcinomas.</a> Clin Nucl Med. 2012.<span class="why">§05 · PET/CT·CA-125·기존 영상 민감도</span></li>
+    <li>Kumar Dhingra V, Kand P, Basu S. <a href="https://pubmed.ncbi.nlm.nih.gov/22375721/">Impact of FDG-PET and -PET/CT imaging in the clinical decision-making of ovarian carcinoma.</a> Womens Health. 2012.<span class="why">§05 · 복막 병변 검출 한계</span></li>
+    <li>Rayman MP. <a href="https://pubmed.ncbi.nlm.nih.gov/30208979/">Multiple nutritional factors and thyroid disease, with particular reference to autoimmune thyroid disease.</a> Proc Nutr Soc. 2019.<span class="why">§04 · 요오드 과잉과 자가면역 갑상선염</span></li>
+    <li>Hu S, Rayman MP. <a href="https://pubmed.ncbi.nlm.nih.gov/28290237/">Multiple Nutritional Factors and the Risk of Hashimoto's Thyroiditis.</a> Thyroid. 2017.<span class="why">§04 · 요오드·셀레늄·철과 하시모토병</span></li>
+    <li>Zhen J, Hakmeh W. <a href="https://pubmed.ncbi.nlm.nih.gov/32948394/">Siblings with pediatric sodium chlorite toxicity causing methemoglobinemia, renal failure and hemolytic anemia.</a> Am J Emerg Med. 2021.<span class="why">§06 · MMS 독성</span></li>
+    <li>Yamaguchi T 외. <a href="https://pubmed.ncbi.nlm.nih.gov/34248555/">Drug-Induced Liver Injury in a Patient with Nonsmall Cell Lung Cancer after the Self-Administration of Fenbendazole Based on Social Media Information.</a> Case Rep Oncol. 2021.<span class="why">§06 · 펜벤다졸 간 손상</span></li>
+    <li>그룹 문서: <a href="https://davidkangkr.github.io/positive-progress-case-studies/Full%20Protocol%20(2024)%20(1)%20(3).pdf">FULL PROTOCOL — Fenbendazole Cancer Support Group (rev. 10/24)</a><span class="why">§06-B · 그룹 Files, 2025-04-21 업로드 판본</span></li>
+    <li>그룹 문서: 「Preparing for a scan」(Fenbendazole Cancer Support Group, 2026-10-22 업로드)<span class="why">§05 · 검사 전 중단 안내</span></li>
+    <li>Joe Tippens: <a href="https://mycancerstory.rocks/81-2/">The Protocol</a> (mycancerstory.rocks)<span class="why">§06-C · JT 기본 용량 222mg/일, Pathway 4의 피세틴, 유지 단계 안내 없음</span></li>
+    <li>2번 글 Zahrah 인용: <a href="https://www.mdpi.com/2072-6694/16/9/1646">Protective Effects of Melatonin against Carcinogen-Induced Oxidative Damage in the Thyroid.</a> Cancers. 2024;16(9):1646.<span class="why">원문 인용 자료 (내용 미검토)</span></li>
+  </ul>
+</section>
+
+<footer>
+  이 문서는 해외 환우 커뮤니티의 기록을 한국어로 옮겨 정리한 교육 자료입니다. 의학적 조언이 아니며, 복용·병용·중단과 치료 결정은 반드시 담당 의사의 몫입니다. 「AI 클로드 주석」은 원문이 아니라 정리를 도운 AI가 덧붙인 배경 설명입니다.<br>정리: 꿈많은사람2 · 히포크라테스의 친구들 · 2026.12.01
+</footer>
+</main>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){document.documentElement.classList.add('no-io');els.forEach(function(e){e.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.03});els.forEach(function(e){io.observe(e)});}
+  window.addEventListener('beforeprint',function(){els.forEach(function(e){e.classList.add('in')})});
+})();
+</script>
+</body>
+</html>
