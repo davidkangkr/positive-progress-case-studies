@@ -343,7 +343,7 @@ def main() -> None:
             .replace("__CASES_JS__", js)
             .replace("__MAP_SVG__", map_svg(items))
             .replace("__READING_HTML__", reading)
-            .replace("__COUNT__", f"사례 {len(items)}개")
+            .replace("__COUNT__", str(len(items)))
             .replace("__TYPES_JS__", json.dumps(TYPES, ensure_ascii=False))
             .replace("__RX_JS__", json.dumps(RX, ensure_ascii=False))
             .replace("__SEX_JS__", json.dumps(SEX, ensure_ascii=False)))
