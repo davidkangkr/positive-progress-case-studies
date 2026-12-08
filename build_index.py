@@ -78,9 +78,9 @@ SEX = {"f": "여성", "m": "남성"}
 #   title   카드 제목 (비우면 회원용 HTML의 <title>에서 " — " 앞부분)
 #   desc    한 줄 요약          drugs  검색어 (약 이름 한글·영어 등)
 #   dx      진단 시점 "YYYY-MM" (월을 모르면 "YYYY")
-#   last    마지막 소식 시점 "YYYY-MM"
+#   last    최근 소식 시점 "YYYY-MM"
 #   approx  True면 기간 앞에 "약"을 붙임   dx_label  진단 표시를 바꿀 때 (예: "2021년경")
-#   span_label  진단→마지막 소식 대신 보여 줄 글 (여러 사례, 질문 하나 등)
+#   span_label  진단→최근 소식 대신 보여 줄 글 (여러 사례, 질문 하나 등)
 #   date    정리한 날. 파일명에 날짜가 없을 때만 적기 (YYYY-MM-DD)
 #   expert_label  전문가용 버튼 글자를 바꿀 때
 CASES = {
@@ -226,7 +226,7 @@ def ym(v):
 
 
 def span(meta):
-    """카드에 보일 '진단 → 마지막 소식 · 기간' 한 줄과, 정렬용 개월 수."""
+    """카드에 보일 '진단 → 최근 소식 · 기간' 한 줄과, 정렬용 개월 수."""
     if meta.get("span_label"):
         return meta["span_label"], -1
     if not meta.get("dx") or not meta.get("last"):
@@ -242,7 +242,7 @@ def span(meta):
         dur = "약 " + dur
     fmt = lambda y, m: f"{y}.{m}" if m else f"{y}"
     dx = meta.get("dx_label") or fmt(y1, m1)
-    return f"{dx} 진단 → {fmt(y2, m2)} 마지막 소식 · {dur}", months
+    return f"{dx} 진단 → {fmt(y2, m2)} 최근 소식 · {dur}", months
 
 
 def read_title(path: Path) -> str:
@@ -490,7 +490,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 1. 찾기 -->
   <section id="find">
     <h2><span class="no">1.</span> 사례 찾기</h2>
-    <p class="lead">약 이름, 암 이름, 사람 이름 무엇으로든 찾을 수 있습니다. 예: <b>이버멕틴</b>, <b>폐 전이</b>, <b>NED</b>, <b>Tippens</b>, <b>항암 거부</b>. 카드마다 진단 시점과 마지막 소식, 그 사이의 기간을 함께 적었습니다. 아래 버튼으로 복용법·암종·성별을 함께 걸러 볼 수도 있습니다.</p>
+    <p class="lead">약 이름, 암 이름, 사람 이름 무엇으로든 찾을 수 있습니다. 예: <b>이버멕틴</b>, <b>폐 전이</b>, <b>NED</b>, <b>Tippens</b>, <b>항암 거부</b>. 카드마다 진단 시점과 최근 소식, 그 사이의 기간을 함께 적었습니다. 아래 버튼으로 복용법·암종·성별을 함께 걸러 볼 수도 있습니다.</p>
     <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#5b6b64" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="약·암·이름으로 찾기 (예: 이버멕틴, 대장암, Frank)" aria-label="사례 검색"></div>
     <div class="flabel">대표 복용법</div>
     <div class="chips" id="rchips" aria-label="복용법으로 걸러 보기"></div>
