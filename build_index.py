@@ -84,6 +84,12 @@ SEX = {"f": "여성", "m": "남성"}
 #   date    정리한 날. 파일명에 날짜가 없을 때만 적기 (YYYY-MM-DD)
 #   expert_label  전문가용 버튼 글자를 바꿀 때
 CASES = {
+    "paul": dict(dx="2017-01", last="2026-12",
+        who="Paul", sex="m", type="lung", rx=["jt"],
+        cancer="ALK 양성 비소세포폐암 4기 (뇌 전이 17개)", tx="표적치료 크리조티닙 → 세리티닙 → 로라티닙 · 항암은 거절",
+        title="모두가 기적이라 부른 5년, 우리는 노력이라고 읽습니다",
+        desc="'두 달' 오판독 뒤 로라티닙과 펜벤을 함께 시작, 약 5년째 NED.",
+        drugs="펜벤다졸 fenbendazole Panacur 파나쿠어 로라티닙 lorlatinib 크리조티닙 crizotinib 세리티닙 ceritinib ALK TKI 뇌 전이 오진 오판독 보스웰리아 포도씨 밀크시슬 커큐민 영국 NHS NED"),
     "shawna": dict(dx="2022-05", last="2026-12",
         who="Shawna", sex="f", type="colon", rx=["jt"],
         cancer="대장암 4기 (폐 전이)", tx="항암 6회 · 수술 2회",
