@@ -126,6 +126,12 @@ CASES = {
         title="갈아탄 기차",
         desc="시점을 나눠 읽는 병용 반응.",
         drugs="펜벤다졸 fenbendazole JT 키토 케톤 알칼리수 페메트렉시드 pemetrexed 젬시타빈 키트루다 NED"),
+    "eduardo": dict(dx="2025-12", last="2026-12",
+        who="Eduardo", sex="f", sex_note="어머니", type="gyn", rx=["makis"],
+        cancer="장액성 자궁내막암 (2026-07 재발·전이)", tx="수술 · 완화 항암 (카보플라틴·파클리탁셀)",
+        title="어머니를 위해 걸어온 길",
+        desc="콜롬비아의 아들이 기록하고, 묻고, 공개한 어머니의 맞춤 프로토콜.",
+        drugs="이버멕틴 ivermectin 펜벤다졸 fenbendazole 메벤다졸 mebendazole 카보플라틴 carboplatin 파클리탁셀 paclitaxel 키트루다 렌바티닙 하이드록시클로로퀸 아토르바스타틴 자궁내막암 콜롬비아 Always Hope"),
     "tonya": dict(span_label="2026.11 질문 · 딸의 진단 시점은 원문에 없음",
         who="Tonya", sex="f", sex_note="딸", type="breast", rx=["makis"],
         cancer="삼중음성 유방암", tx="호스피스 (딸)",
@@ -189,6 +195,9 @@ LEGACY = {
 # 사례가 아닌 HTML로 알고 있는 파일 (건너뛰어도 경고하지 않음)
 NOT_CASES = {
     "index.html",
+    "2026-12-17_eduardo_serous-endometrial-cancer_community-story_ko.html",
+    "2026-12-17_eduardo_serous-endometrial-cancer_expert-analysis_ko.html",
+    "2026-12-17_eduardo_serous-endometrial-cancer_overview_ko.html",
     "Ashley-cervical-cancer-muse-20261126.html",
     "Brittany_Husband_Case_Summary.html.html",
     "hien-lung-cancer-protocol-2026-hermes.html",
