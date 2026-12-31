@@ -84,6 +84,12 @@ SEX = {"f": "여성", "m": "남성"}
 #   date    정리한 날. 파일명에 날짜가 없을 때만 적기 (YYYY-MM-DD)
 #   expert_label  전문가용 버튼 글자를 바꿀 때
 CASES = {
+    "hera": dict(dx="2016-12", last="2025-03",
+        who="헤라", sex="f", sex_note="딸", type="other", rx=["jt"],
+        cancer="소아 뇌간종양 (고등급 신경교종)", tx="수술 · 방사선 25회 · 션트 수술",
+        title="뽀삐에게 먼저, 그다음 딸에게",
+        desc="카페 회원 헤라님이 반려견 뽀삐와 딸의 구충제 복용을 기록한 글을 날짜순으로 정리.",
+        drugs="펜벤다졸 fenbendazole 이버멕틴 ivermectin 메벤다졸 mebendazole 뇌종양 뇌간 교종 역형성 성상세포종 anaplastic astrocytoma glioma 소아 강아지 뽀삐 한국"),
     "paul": dict(dx="2017-01", last="2026-12",
         who="Paul", sex="m", type="lung", rx=["jt"],
         cancer="ALK 양성 비소세포폐암 4기 (뇌 전이 17개)", tx="표적치료 크리조티닙 → 세리티닙 → 로라티닙 · 항암은 거절",
